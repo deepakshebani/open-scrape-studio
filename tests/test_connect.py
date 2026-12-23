@@ -120,6 +120,12 @@ def test_a_key_is_sealed_and_never_shown():
     assert C.get(link.id).show()["keys"] == {"secret": False}
 
 
+def test_keys_saved_on_windows_count_as_not_set_elsewhere(monkeypatch):
+    monkeypatch.setattr(C.os, "name", "posix")
+    with pytest.raises(OSError, match="saved on Windows"):
+        C._crypt(b"x", False)
+
+
 def test_keys_of_another_windows_account_count_as_not_set():
     link = C.add(project(), "webhook")
     C._write(C.folder() / "keys.json", {"by": "windows", "sealed": "AAAABBBB"})

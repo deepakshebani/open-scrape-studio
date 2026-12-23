@@ -286,6 +286,8 @@ def drop_project(project):
 # ---- keys ----
 def _crypt(data, seal):
     """Windows' own protection: only this Windows account on this PC can open it again."""
+    if os.name != "nt":
+        raise OSError("the keys were saved on Windows, and only the account that saved them can open them")
     import ctypes
     from ctypes import wintypes
 
@@ -646,6 +648,8 @@ def due(link, now=None):
         return ""
     if link.auto != "run":
         return "time" if since >= int(link.auto) else ""
+    if link.fails:
+        return "again"          # the last one failed, and the wait after it is over
     if since >= FRESH_HOURS and getattr(link.way, "FRESH", True):
         return "time"
     changed = getattr(link.way, "changed", None)
