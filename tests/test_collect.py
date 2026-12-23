@@ -2,7 +2,9 @@
 import datetime as dt
 import json
 import sys
+import time
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 import requests
@@ -558,6 +560,7 @@ def test_without_a_connection_nothing_is_held_against_anyone(monkeypatch):
     before = (jobs(pid), L.sources(pid)[0])
     later(80)
     monkeypatch.setattr(C, "online", lambda: False)
+    monkeypatch.setattr(C, "time", SimpleNamespace(**{**vars(time), "monotonic": lambda: 5.0}))      # a PC that was started just now
     Web.pages = {GH.format("acme"): requests.ConnectionError("x"), GH.format("acme") + "/1": requests.ConnectionError("x"), "https://api.lever.co/v0/postings/beta?mode=json": requests.ConnectionError("x")}
     r = go(pid)
     assert r["status"] == "FAILED" and "no internet connection" in r["message"] and r["verdict"]["verdict"] == "again" and r["verdict"]["next_check"] == V.later(V.now_iso(), 1 / 6)

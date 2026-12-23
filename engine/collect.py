@@ -480,7 +480,7 @@ class Collector:
         self.keep = project.filter()
         self.lock = threading.Lock()
         self.until = time.monotonic() + 60 * int(self.s["minutes"])
-        self.asked_online, self.is_online = 0.0, True
+        self.asked_online, self.is_online = float("-inf"), True
         self.resting = {_bare(h): r["until"] for h, r in ledger.resting().items()}
         self.count, self.unread, self.lists = Counter(), [], {}
         self.browsers, self.for_browser = BROWSER_MAX if self.s["browser"] else 0, []
