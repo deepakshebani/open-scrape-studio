@@ -1,0 +1,17 @@
+name: An idea
+description: A job board, a connection, a tool or anything else that is missing
+labels: [idea]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What do you want to do, and what is in the way?
+    validations:
+      required: true
+  - type: checkboxes
+    id: rule
+    attributes:
+      label: Nobody's data
+      options:
+        - label: I left out what I scraped, names and addresses of people, and keys. Issues are public.
+          required: true

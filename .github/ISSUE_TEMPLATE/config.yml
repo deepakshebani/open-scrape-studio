@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: A security problem, or somebody's data that got in here
+    url: https://github.com/deepakshebani/open-scrape-studio/security/advisories/new
+    about: Report it privately. Please do not open an issue for it.

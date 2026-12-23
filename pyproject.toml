@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "open-scrape-studio"
+dynamic = ["version"]
+description = "Your own scraping studio: scrape jobs and web pages, know whether each result is true, and use it from any project."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["scraping", "web-scraper", "jobs", "job-boards", "mcp", "self-hosted"]
+dependencies = ["requests>=2.31", "beautifulsoup4>=4.12", "soupsieve>=2.5", "lxml>=5.1"]
+
+[project.optional-dependencies]
+browser = ["playwright>=1.45"]          # pages that only a browser shows
+search = ["python-jobspy>=1.1.80"]      # searching Indeed and Google Jobs
+test = ["pytest>=8", "jsonschema>=4.20", "mcp>=1.9"]
+
+[project.scripts]
+scrape-studio = "studio.__main__:cli"
+
+[project.urls]
+Source = "https://github.com/deepakshebani/open-scrape-studio"
+
+# It is a program of its own and not a library: install it where nothing else is (uv tool, pipx or a venv), its folders have
+# plain names.
+[tool.setuptools]
+packages = ["studio", "studio.clients", "studio.connect", "studio.parts", "studio.web", "engine", "actors", "projects"]
+
+[tool.setuptools.dynamic]
+version = {attr = "studio.about.VERSION"}
+
+[tool.setuptools.package-data]
+"studio.web" = ["*"]
+"studio.clients" = ["*.mjs"]
+projects = ["*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

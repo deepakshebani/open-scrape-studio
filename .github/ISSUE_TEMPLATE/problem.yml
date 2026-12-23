@@ -1,0 +1,27 @@
+name: Something does not work
+description: A page that is read wrong, a wrong verdict, an error
+labels: [problem]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens, and what did you expect?
+      description: The sentence that Scrape Studio shows helps most. Describe rows, do not paste them.
+    validations:
+      required: true
+  - type: input
+    id: address
+    attributes:
+      label: The public address it is about, if there is one
+      description: Never the page of a person.
+  - type: input
+    id: version
+    attributes:
+      label: Your system and Python version
+  - type: checkboxes
+    id: rule
+    attributes:
+      label: Nobody's data
+      options:
+        - label: I left out what I scraped, names and addresses of people, and keys. Issues are public.
+          required: true

@@ -1,0 +1,39 @@
+# What Scrape Studio finds lies in a data folder of your own (~/ScrapeStudioData), never in here. Should something of it get
+# here all the same, it is not taken along. tools/guard.py refuses the rest.
+ScrapeStudioData/
+storage/
+data/
+runs/
+exports/
+out/
+*.csv
+*.tsv
+*.xlsx
+*.jsonl
+*.ndjson
+*.parquet
+*.db
+*.db-*
+*.sqlite*
+*.log
+*.zip
+
+# Keys
+.env
+.env.*
+*.key
+*.pem
+secrets*
+
+# Python and tools
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+.pytest_cache/
+.idea/
+.vscode/
+.DS_Store

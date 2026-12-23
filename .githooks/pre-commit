@@ -1,0 +1,10 @@
+#!/bin/sh
+# Before every commit: no scraped data, no keys, nobody's name or address (tools/guard.py).
+# Turn it on once in your copy: git config core.hooksPath .githooks
+for python in python3 python py; do
+  if "$python" -c "" >/dev/null 2>&1; then
+    exec "$python" tools/guard.py --staged
+  fi
+done
+echo "tools/guard.py needs Python, and there is none here. Nothing was committed." >&2
+exit 1

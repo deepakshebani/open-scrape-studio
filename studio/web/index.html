@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scrape Studio</title>
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<a class="skip" href="#page">Skip to the page</a>
+<div class="app">
+  <aside class="side">
+    <a class="brand" id="home" href="#/">Scrape Studio</a>
+    <label class="vh" for="pick">Project</label>
+    <select id="pick"></select>
+    <nav id="nav" aria-label="Pages"></nav>
+    <div class="foot" id="pilot"></div>
+  </aside>
+  <main id="page" tabindex="-1"><p class="muted">Loading</p></main>
+</div>
+<dialog id="sure"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="/static/app.js"></script>
+</body>
+</html>

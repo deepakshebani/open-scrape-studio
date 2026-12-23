@@ -1,0 +1,9 @@
+# What Scrape Studio needs. The same list stands in pyproject.toml.
+requests>=2.31
+beautifulsoup4>=4.12
+soupsieve>=2.5
+lxml>=5.1
+
+# Only when you want it:
+#   python -m pip install playwright        pages that only a browser shows (then: python -m playwright install chromium)
+#   python -m pip install python-jobspy     searching Indeed and Google Jobs
